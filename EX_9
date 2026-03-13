@@ -1,0 +1,54 @@
+package com.example.ex_9;
+
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    Button btnAlert;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);   // MUST COME FIRST
+
+        btnAlert = findViewById(R.id.button);
+
+        btnAlert.setOnClickListener(v -> {
+
+            AlertDialog.Builder builder =
+                    new AlertDialog.Builder(MainActivity.this);
+
+            builder.setTitle("Reminder");
+            builder.setMessage("One week remaining to book Reviere concert tickets. Do you want to book?");
+            builder.setCancelable(false);
+
+            builder.setPositiveButton("BOOK TICKETS", (dialog, which) ->
+                    Toast.makeText(MainActivity.this,
+                            "You Pressed BOOK",
+                            Toast.LENGTH_SHORT).show());
+
+            builder.setNegativeButton("Cancel", (dialog, which) -> finish());
+
+            AlertDialog alertDialog = builder.create();
+            alertDialog.show();
+        });
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+    }
+}
